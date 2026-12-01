@@ -1,16 +1,29 @@
 import { StrictMode } from "react";
-import { createRoot } from "react-dom/client";
+import { createRoot, hydrateRoot } from "react-dom/client";
 import { BrowserRouter } from "react-router-dom";
+import { HelmetProvider } from "react-helmet-async";
 import { MotionConfig } from "framer-motion";
 import App from "./App";
 import "./index.css";
 
-createRoot(document.getElementById("root")!).render(
+const rootEl = document.getElementById("root")!;
+const app = (
   <StrictMode>
-    <BrowserRouter>
-      <MotionConfig reducedMotion="user">
-        <App />
-      </MotionConfig>
-    </BrowserRouter>
-  </StrictMode>,
+    <HelmetProvider>
+      <BrowserRouter>
+        <MotionConfig reducedMotion="user">
+          <App />
+        </MotionConfig>
+      </BrowserRouter>
+    </HelmetProvider>
+  </StrictMode>
 );
+
+const normalizedPath = window.location.pathname.replace(/\/+$/, "") || "/";
+const prerenderedRoute = rootEl.getAttribute("data-prerendered-route");
+
+if (rootEl.hasChildNodes() && prerenderedRoute === normalizedPath) {
+  hydrateRoot(rootEl, app);
+} else {
+  createRoot(rootEl).render(app);
+}

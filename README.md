@@ -25,15 +25,20 @@ npm run dev        # http://localhost:5173
 ## Where things live
 
 ```
-index.html                 Page shell, fonts, SEO defaults, hidden Netlify form
-netlify.toml               Netlify build settings and single-page-app redirect
-public/images/             Logo, favicon, image fallback
-public/downloads/          Sample menu PDF
+index.html                 Page shell, fonts, GSC hook, hidden Netlify form, pre-render slots
+netlify.toml               Netlify build settings, canonical 301 redirects & SPA fallback
+public/robots.txt          Search crawler directives & sitemap pointer
+public/sitemap.xml         Canonical XML sitemap for all 6 routes
+public/images/             Transparent logo assets, 1200×630 OG image, grain tiles, favicons
+public/downloads/          Kashas Catering Menu PDF
+scripts/prerender.mjs      Build-time static HTML pre-renderer for all 6 routes
+src/config/seo.ts          Canonical URL helpers & Schema.org JSON-LD builders
+src/components/seo/SEO.tsx Per-page Helmet meta, canonical, Open Graph, Twitter & JSON-LD
 src/data/venueData.ts      All venue facts and copy: capacities, packages, FAQs, contact details
-src/data/media.ts          Every photograph used on the site
+src/data/media.ts          Every photograph used on the site (with dimensions & alt text)
 src/config/motion.ts       Animation timings and presets
 src/index.css              Brand colours, fonts and shared text styles
-src/pages/                 One file per page
+src/pages/                 One file per page (code-split via React.lazy)
 src/components/            Header, footer, capacity switcher, gallery lightbox, enquiry form, etc.
 ```
 
@@ -140,4 +145,4 @@ These come from the owner's brief. `npm run check:rules` fails if either is brok
 - [x] Replace `public/downloads/kashas-catering-menu.pdf` with the real catering menu.
 - [ ] Review the privacy policy wording in `src/components/layout/PrivacyModal.tsx`.
 - [ ] Set up the email notification in Netlify and send a test enquiry.
-- [ ] Once the final domain is known, change `og:image` in `index.html` to a full address (for example `https://your-domain/images/kashas-royal-logo.png`) so link previews on social media show the logo.
+- [x] Canonical `https://kashasroyal.com` `og:image` (`/images/og-kashas-royal.jpg`), `robots.txt`, `sitemap.xml`, JSON-LD schemas and build-time pre-rendering configured.

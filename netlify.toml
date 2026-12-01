@@ -6,7 +6,28 @@
 [build.environment]
   NODE_VERSION = "22"
 
-# Single-page-app fallback so deep links such as /the-venue resolve to the React router.
+# Force canonical apex HTTPS domain (https://kashasroyal.com) for Google Search Console.
+[[redirects]]
+  from = "https://www.kashasroyal.com/*"
+  to = "https://kashasroyal.com/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "http://www.kashasroyal.com/*"
+  to = "https://kashasroyal.com/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "http://kashasroyal.com/*"
+  to = "https://kashasroyal.com/:splat"
+  status = 301
+  force = true
+
+# Single-page-app fallback so unknown routes load the React NotFound page
+# (with noindex, nofollow). Pre-rendered static route files such as
+# /the-venue/index.html are served directly by Netlify before this fallback.
 [[redirects]]
   from = "/*"
   to = "/index.html"

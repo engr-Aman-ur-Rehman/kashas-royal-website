@@ -144,6 +144,19 @@ export default function CapacitySwitcher() {
             </p>
           </div>
         </div>
+
+        {/* Keep every layout summary in initial DOM so crawlers index all 7 configurations. */}
+        <div className="sr-only">
+          {capacityLayouts
+            .filter((layout) => layout.id !== active.id)
+            .map((layout) => (
+              <div key={layout.id}>
+                <p>
+                  {layout.name}: up to {layout.capacity} guests. {layout.summary} Ideal for {layout.idealFor.join(", ")}.
+                </p>
+              </div>
+            ))}
+        </div>
       </TabPanel>
     </div>
   );

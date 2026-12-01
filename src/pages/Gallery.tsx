@@ -1,14 +1,21 @@
-import { useCallback, useMemo, useState } from "react";
+import { lazy, Suspense, useCallback, useMemo, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Expand } from "lucide-react";
-import { pageMeta } from "@/data/venueData";
+import { pageMeta, routes } from "@/data/venueData";
 import { galleryCategories, media, type GalleryCategory, type GalleryImage } from "@/data/media";
 import { transitions } from "@/config/motion";
-import { usePageMeta } from "@/hooks/usePageMeta";
+import { buildBreadcrumbJsonLd } from "@/config/seo";
+import SEO from "@/components/seo/SEO";
 import PageHero from "@/components/ui/PageHero";
 import SmartImage from "@/components/ui/SmartImage";
 import { TabList, TabPanel } from "@/components/ui/Tabs";
-import Lightbox from "@/components/gallery/Lightbox";
+
+const Lightbox = lazy(() => import("@/components/gallery/Lightbox"));
+
+const galleryBreadcrumbSchema = buildBreadcrumbJsonLd([
+  { name: "Home", path: routes.home },
+  { name: "Gallery", path: routes.gallery },
+]);
 
 type Filter = GalleryCategory | "all";
 
@@ -22,8 +29,6 @@ const categoryLabel = (image: GalleryImage) =>
   galleryCategories.find((category) => category.id === image.category)?.label ?? "";
 
 export default function Gallery() {
-  usePageMeta(pageMeta.gallery);
-
   const [filter, setFilter] = useState<Filter>("all");
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
@@ -36,6 +41,12 @@ export default function Gallery() {
 
   return (
     <>
+      <SEO
+        title={pageMeta.gallery.title}
+        description={pageMeta.gallery.description}
+        path={routes.gallery}
+        jsonLd={galleryBreadcrumbSchema}
+      />
       <PageHero
         eyebrow="Gallery"
         title={
@@ -125,13 +136,17 @@ export default function Gallery() {
         </div>
       </section>
 
-      <Lightbox
-        images={images}
-        index={openIndex}
-        categoryLabel={categoryLabel}
-        onClose={closeLightbox}
-        onNavigate={setOpenIndex}
-      />
+      {openIndex !== null ? (
+        <Suspense fallback={null}>
+          <Lightbox
+            images={images}
+            index={openIndex}
+            categoryLabel={categoryLabel}
+            onClose={closeLightbox}
+            onNavigate={setOpenIndex}
+          />
+        </Suspense>
+      ) : null}
     </>
   );
 }

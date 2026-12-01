@@ -44,7 +44,7 @@ export default function PageHero({ eyebrow, title, intro, image, compact = false
             style={reduceMotion ? undefined : { y: bgY, scale: bgScale }}
             className="pointer-events-none absolute -inset-y-8 inset-x-0 -z-20 will-change-transform"
           >
-            <SmartImage image={image} priority alt="" className="h-full w-full !bg-olive-deep" />
+            <SmartImage image={image} priority className="h-full w-full !bg-olive-deep" />
           </motion.div>
           <div
             aria-hidden="true"

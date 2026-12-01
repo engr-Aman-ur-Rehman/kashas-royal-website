@@ -13,7 +13,8 @@ import {
 } from "@/data/venueData";
 import { media } from "@/data/media";
 import { easings, fade, fadeUp, panelSwap, staggerContainer } from "@/config/motion";
-import { usePageMeta } from "@/hooks/usePageMeta";
+import { buildVenueJsonLd } from "@/config/seo";
+import SEO from "@/components/seo/SEO";
 import ArrowLink from "@/components/ui/ArrowLink";
 import Button from "@/components/ui/Button";
 import Eyebrow from "@/components/ui/Eyebrow";
@@ -42,7 +43,7 @@ function Hero() {
         style={reduceMotion ? undefined : { y: bgY, scale: bgScale }}
         className="pointer-events-none absolute inset-x-0 -top-6 -z-20 h-[120%] will-change-transform"
       >
-        <SmartImage image={media.hero} priority alt="" className="h-full w-full !bg-olive-deep" />
+        <SmartImage image={media.hero} priority className="h-full w-full !bg-olive-deep" />
       </motion.div>
       <div
         aria-hidden="true"
@@ -284,6 +285,17 @@ function EventsShowcase() {
                   </ArrowLink>
                 </motion.div>
               </AnimatePresence>
+              <div className="sr-only">
+                {eventTypes
+                  .filter((event) => event.id !== active.id)
+                  .map((event) => (
+                    <div key={event.id}>
+                      <p>
+                        {eventHomeTitles[event.id]}: {event.summary}
+                      </p>
+                    </div>
+                  ))}
+              </div>
             </TabPanel>
           </div>
 
@@ -608,11 +620,17 @@ function VisitSnapshot() {
   );
 }
 
-export default function Home() {
-  usePageMeta(pageMeta.home);
+const homeVenueSchema = buildVenueJsonLd();
 
+export default function Home() {
   return (
     <>
+      <SEO
+        title={pageMeta.home.title}
+        description={pageMeta.home.description}
+        path={routes.home}
+        jsonLd={homeVenueSchema}
+      />
       <Hero />
       <ValuePillars />
       <HallFeature />

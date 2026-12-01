@@ -55,6 +55,8 @@ export default function Lightbox({ images, index, categoryLabel, onClose, onNavi
   const controlClass =
     "grid h-11 w-11 shrink-0 place-items-center rounded-full border-2 border-gold/60 text-gold-champagne transition-all duration-fast ease-editorial hover:scale-105 hover:border-gold hover:bg-gold hover:text-ink sm:h-12 sm:w-12";
 
+  if (typeof document === "undefined") return null;
+
   return createPortal(
     <AnimatePresence>
       {image && index !== null ? (

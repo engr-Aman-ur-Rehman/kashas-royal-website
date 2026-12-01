@@ -25,7 +25,8 @@ import {
   type EventTypeId,
 } from "@/data/venueData";
 import { media, type MediaImage } from "@/data/media";
-import { usePageMeta } from "@/hooks/usePageMeta";
+import { buildBreadcrumbJsonLd } from "@/config/seo";
+import SEO from "@/components/seo/SEO";
 import ArrowLink from "@/components/ui/ArrowLink";
 import Button from "@/components/ui/Button";
 import Eyebrow from "@/components/ui/Eyebrow";
@@ -425,11 +426,20 @@ function AddOns() {
   );
 }
 
-export default function EventsPackages() {
-  usePageMeta(pageMeta.events);
+const eventsBreadcrumbSchema = buildBreadcrumbJsonLd([
+  { name: "Home", path: routes.home },
+  { name: "Events & Packages", path: routes.events },
+]);
 
+export default function EventsPackages() {
   return (
     <>
+      <SEO
+        title={pageMeta.events.title}
+        description={pageMeta.events.description}
+        path={routes.events}
+        jsonLd={eventsBreadcrumbSchema}
+      />
       <PageHero
         eyebrow="Events & Packages"
         title={

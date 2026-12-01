@@ -1,5 +1,5 @@
 import { useId, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { motion } from "framer-motion";
 import { Plus } from "lucide-react";
 import { accordion } from "@/config/motion";
 
@@ -19,9 +19,9 @@ interface AccordionProps {
 
 /**
  * Accessible single-open accordion styled after 8 Northumberland Avenue's
- * `.accordion-single`: clean hairline rules, Bricolage Grotesque questions,
- * and a circular `+` trigger that fills dark & inverts on hover (500ms
- * ease-in-out) and rotates 45° when expanded.
+ * `.accordion-single`. All answer panels stay mounted in the DOM (animating
+ * smoothly between collapsed and expanded) so every FAQ and policy answer is
+ * directly present in the pre-rendered static HTML for search engines.
  */
 export default function Accordion({ items, defaultOpenId, headingLevel: Heading = "h3" }: AccordionProps) {
   const baseId = useId();
@@ -63,26 +63,22 @@ export default function Accordion({ items, defaultOpenId, headingLevel: Heading 
                 </span>
               </button>
             </Heading>
-            <AnimatePresence initial={false}>
-              {isOpen ? (
-                <motion.div
-                  id={panelId}
-                  role="region"
-                  aria-labelledby={buttonId}
-                  variants={accordion}
-                  initial="collapsed"
-                  animate="expanded"
-                  exit="collapsed"
-                  className="overflow-hidden"
-                >
-                  <div className="max-w-[34rem] space-y-3 pb-8 pr-10 text-[1rem] leading-[1.55] text-slate">
-                    {item.answer.map((paragraph) => (
-                      <p key={paragraph}>{paragraph}</p>
-                    ))}
-                  </div>
-                </motion.div>
-              ) : null}
-            </AnimatePresence>
+            <motion.div
+              id={panelId}
+              role="region"
+              aria-labelledby={buttonId}
+              aria-hidden={!isOpen}
+              variants={accordion}
+              initial={false}
+              animate={isOpen ? "expanded" : "collapsed"}
+              className="overflow-hidden"
+            >
+              <div className="max-w-[34rem] space-y-3 pb-8 pr-10 text-[1rem] leading-[1.55] text-slate">
+                {item.answer.map((paragraph) => (
+                  <p key={paragraph}>{paragraph}</p>
+                ))}
+              </div>
+            </motion.div>
           </div>
         );
       })}

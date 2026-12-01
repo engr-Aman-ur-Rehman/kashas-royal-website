@@ -23,6 +23,8 @@ export default function Modal({ open, onClose, title, eyebrow, children }: Modal
   useLockBodyScroll(open);
   useFocusTrap(panelRef, { active: open, onEscape: onClose, initialFocus: closeRef });
 
+  if (typeof document === "undefined") return null;
+
   return createPortal(
     <AnimatePresence>
       {open ? (

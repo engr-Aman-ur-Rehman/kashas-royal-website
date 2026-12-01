@@ -1,7 +1,8 @@
 import { Accessibility, Car, Clock, MapPin, Navigation, Phone, TrainFront, type LucideIcon } from "lucide-react";
 import { pageMeta, routes, travelCards, venue } from "@/data/venueData";
 import { media } from "@/data/media";
-import { usePageMeta } from "@/hooks/usePageMeta";
+import { buildBreadcrumbJsonLd, buildVenueJsonLd } from "@/config/seo";
+import SEO from "@/components/seo/SEO";
 import Button from "@/components/ui/Button";
 import Eyebrow from "@/components/ui/Eyebrow";
 import PageHero from "@/components/ui/PageHero";
@@ -15,11 +16,23 @@ const travelIcons: Record<(typeof travelCards)[number]["id"], LucideIcon> = {
   access: Accessibility,
 };
 
-export default function VisitUs() {
-  usePageMeta(pageMeta.visit);
+const visitSchemas = [
+  buildVenueJsonLd(),
+  buildBreadcrumbJsonLd([
+    { name: "Home", path: routes.home },
+    { name: "Visit Us", path: routes.visit },
+  ]),
+];
 
+export default function VisitUs() {
   return (
     <>
+      <SEO
+        title={pageMeta.visit.title}
+        description={pageMeta.visit.description}
+        path={routes.visit}
+        jsonLd={visitSchemas}
+      />
       <PageHero
         eyebrow="Visit Us"
         title={

@@ -107,38 +107,39 @@ export const footerExploreLinks = [
 ------------------------------------------------------------------- */
 export const pageMeta = {
   home: {
-    title: "Kashas Royal | Banqueting & Event Venue in Romford",
+    title: "Kashas Royal | Luxury Banqueting & Wedding Venue in Romford",
     description:
-      "A royal canvas for extraordinary celebrations. Kashas Royal is Romford's customisable banqueting hall for up to 400 guests, with in-house catering, décor packages and flexible dry hire.",
+      "Kashas Royal is a luxury banqueting hall and wedding venue in Romford, Essex for up to 400 guests, with in-house catering, bespoke décor and dry hire.",
   },
   venue: {
-    title: "The Venue | Capacities, Layouts & Facilities | Kashas Royal",
+    title: "The Venue & Capacities (Up to 400 Guests) | Kashas Royal Romford",
     description:
-      "Explore the Kashas Royal main banqueting hall in Romford: seven layouts for up to 400 guests, crystal chandeliers, LED mood lighting, a private changing room and step-free access.",
+      "Explore Kashas Royal banqueting hall in Romford: 7 layouts for up to 400 guests, crystal chandeliers, LED mood lighting, bridal suite & step-free access.",
   },
   events: {
-    title: "Events & Packages | Weddings, Celebrations & Corporate | Kashas Royal",
+    title: "Wedding Packages, Décor & Dry Hire | Kashas Royal Romford",
     description:
-      "South Asian and multicultural weddings, private celebrations and corporate events at Kashas Royal. Wedding Full Package, Gold, Diamond and Platinum décor, dry hire and catering by Kashas Events.",
+      "South Asian & multicultural wedding venue in Romford, Essex. Discover all-inclusive packages, Gold, Diamond & Platinum décor, catering and dry hire.",
   },
   gallery: {
-    title: "Gallery | Weddings, Décor & Celebrations | Kashas Royal",
+    title: "Venue & Event Gallery | Kashas Royal Romford",
     description:
-      "Browse weddings, décor, private celebrations and dining at Kashas Royal, the customisable banqueting hall in Romford.",
+      "View photos of luxury weddings, crystal chandeliers, floral stages, private celebrations and fine dining inside Kashas Royal banqueting hall, Romford.",
   },
   visit: {
-    title: "Visit Us | 12 Bridge Close, Romford | Kashas Royal",
+    title: "Visit Us, Parking & Directions (RM7 0AU) | Kashas Royal Romford",
     description:
-      "Find Kashas Royal at 12 Bridge Close, Romford, RM7 0AU. 0.2 miles from Romford Station on the Elizabeth line, with step-free access and free on-street parking nearby.",
+      "Visit Kashas Royal at 12 Bridge Close, Romford, RM7 0AU — 0.2 miles from Romford Elizabeth line station, with step-free ground-floor access & parking.",
   },
   enquire: {
-    title: "Enquire & FAQs | Request a Bespoke Quote | Kashas Royal",
+    title: "Make an Enquiry & Book a Viewing | Kashas Royal Romford",
     description:
-      "Enquire about weddings, celebrations and corporate events at Kashas Royal, Romford. Request a bespoke quote, book a private viewing and read our venue policies.",
+      "Enquire about wedding packages, dry hire or corporate events at Kashas Royal in Romford, Essex. Request a bespoke quote, book a viewing and read FAQs.",
   },
   notFound: {
-    title: "Page Not Found | Kashas Royal",
-    description: "The page you were looking for could not be found.",
+    title: "Page Not Found | Kashas Royal Romford",
+    description:
+      "The page you were looking for could not be found. Return to Kashas Royal in Romford to explore our banqueting hall or make an enquiry.",
   },
 } as const;
 

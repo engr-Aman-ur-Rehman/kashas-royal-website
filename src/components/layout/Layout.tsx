@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { lazy, Suspense, useMemo, useState } from "react";
 import { Outlet } from "react-router-dom";
 import { PrivacyContext } from "@/context/PrivacyContext";
 import AmbientCanvas from "./AmbientCanvas";
@@ -6,8 +6,9 @@ import Header from "./Header";
 import Footer from "./Footer";
 import FloatingEnquireButton from "./FloatingEnquireButton";
 import MobileStickyBar from "./MobileStickyBar";
-import PrivacyModal from "./PrivacyModal";
 import ScrollManager from "./ScrollManager";
+
+const PrivacyModal = lazy(() => import("./PrivacyModal"));
 
 export default function Layout() {
   const [privacyOpen, setPrivacyOpen] = useState(false);
@@ -31,7 +32,11 @@ export default function Layout() {
         <Footer />
         <FloatingEnquireButton />
         <MobileStickyBar />
-        <PrivacyModal open={privacyOpen} onClose={() => setPrivacyOpen(false)} />
+        {privacyOpen ? (
+          <Suspense fallback={null}>
+            <PrivacyModal open={privacyOpen} onClose={() => setPrivacyOpen(false)} />
+          </Suspense>
+        ) : null}
       </div>
     </PrivacyContext.Provider>
   );

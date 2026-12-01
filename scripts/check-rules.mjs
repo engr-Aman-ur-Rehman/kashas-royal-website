@@ -2,7 +2,8 @@
  * Guards the two strict business rules from the brief:
  *
  *   1. No public pricing: no currency symbols, amounts or per-guest rates.
- *   2. The email address and Instagram handle appear in the footer only.
+ *   2. The email address and Instagram handle appear visibly in the footer only
+ *      (and inside machine-readable JSON-LD structured data for Google).
  *
  * Scans the source, and the production build when `dist/` exists.
  *
@@ -70,24 +71,28 @@ for (const file of distFiles) {
   scanPricing(file, isBundle ? bundlePatterns : pricePatterns);
 }
 
-/* ---------- Rule 2: email and Instagram in the footer only ---------- */
+/* ---------- Rule 2: email and Instagram in the footer (and JSON-LD) only ---------- */
 
 const DATA_FILE = "src/data/venueData.ts";
 const FOOTER_FILE = "src/components/layout/Footer.tsx";
-const contactPattern = /kashasroyal\.com|royalkashas|instagram|mailto:/i;
+const SEO_SCHEMA_FILE = "src/config/seo.ts";
+const ALLOWED_CONTACT_FILES = new Set([DATA_FILE, FOOTER_FILE, SEO_SCHEMA_FILE]);
+const contactPattern = /@kashasroyal\.com|royalkashas|instagram|mailto:/i;
 
 for (const file of sourceFiles) {
   const name = rel(file);
   const text = read(file);
 
-  if (name !== DATA_FILE && name !== FOOTER_FILE) {
+  if (!ALLOWED_CONTACT_FILES.has(name)) {
     text.split("\n").forEach((line, index) => {
-      if (contactPattern.test(line)) problems.push(`CONTACT  ${name}:${index + 1}  email/Instagram outside the footer: "${line.trim().slice(0, 100)}"`);
+      if (contactPattern.test(line)) {
+        problems.push(`CONTACT  ${name}:${index + 1}  email/Instagram outside the footer: "${line.trim().slice(0, 100)}"`);
+      }
     });
   }
 
-  if (name !== DATA_FILE && name !== FOOTER_FILE && /\bfooterOnlyContact\b/.test(text)) {
-    problems.push(`CONTACT  ${name}  imports footerOnlyContact (only ${FOOTER_FILE} may use it)`);
+  if (!ALLOWED_CONTACT_FILES.has(name) && /\bfooterOnlyContact\b/.test(text)) {
+    problems.push(`CONTACT  ${name}  imports footerOnlyContact (only ${FOOTER_FILE} and ${SEO_SCHEMA_FILE} may use it)`);
   }
 }
 
@@ -105,15 +110,24 @@ for (const file of sourceFiles) {
   if (start === -1) problems.push(`CONTACT  ${DATA_FILE}  footerOnlyContact export not found`);
 }
 
-// Static files that ship as-is must not carry the email or Instagram at all.
+// Built static files: strip JSON-LD schema scripts and <footer> before verifying no visible leakage elsewhere.
 for (const file of distFiles.filter((file) => !/\.js$/.test(file))) {
-  const text = read(file);
-  if (contactPattern.test(text)) problems.push(`CONTACT  ${rel(file)}  email/Instagram in a static build file`);
+  let text = read(file);
+  if (extname(file) === ".html") {
+    text = text
+      .replace(/<script[^>]*type="application\/ld\+json"[^>]*>[\s\S]*?<\/script>/gi, "")
+      .replace(/<footer\b[\s\S]*?<\/footer>/gi, "");
+  }
+  if (contactPattern.test(text)) {
+    problems.push(`CONTACT  ${rel(file)}  email/Instagram outside footer/JSON-LD in built file`);
+  }
 }
 
 /* ---------- Report ---------- */
 
-console.log(`Scanned ${sourceFiles.length} source files${distFiles.length ? ` and ${distFiles.length} build files` : " (no dist/ found; run npm run build to include the build)"}.`);
+console.log(
+  `Scanned ${sourceFiles.length} source files${distFiles.length ? ` and ${distFiles.length} build files` : " (no dist/ found; run npm run build to include the build)"}.`,
+);
 
 if (problems.length) {
   console.error(`\n${problems.length} problem(s) found:\n`);
@@ -122,4 +136,6 @@ if (problems.length) {
 }
 
 console.log("PASS  No pricing: no pound signs, currency amounts or per-guest rates.");
-console.log(`PASS  Email and Instagram are defined once in ${DATA_FILE} and used only by ${FOOTER_FILE}.`);
+console.log(
+  `PASS  Email and Instagram are defined once in ${DATA_FILE} and rendered visibly only in ${FOOTER_FILE} (plus JSON-LD in ${SEO_SCHEMA_FILE}).`,
+);

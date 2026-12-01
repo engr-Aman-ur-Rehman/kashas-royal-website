@@ -15,7 +15,8 @@ import {
 } from "lucide-react";
 import { changingRoomFeatures, hallFeatures, pageMeta, routes, specifications, venue } from "@/data/venueData";
 import { media } from "@/data/media";
-import { usePageMeta } from "@/hooks/usePageMeta";
+import { buildBreadcrumbJsonLd } from "@/config/seo";
+import SEO from "@/components/seo/SEO";
 import ArrowLink from "@/components/ui/ArrowLink";
 import Button from "@/components/ui/Button";
 import Eyebrow from "@/components/ui/Eyebrow";
@@ -100,11 +101,20 @@ function WalkthroughParallaxCta() {
   );
 }
 
-export default function TheVenue() {
-  usePageMeta(pageMeta.venue);
+const venueBreadcrumbSchema = buildBreadcrumbJsonLd([
+  { name: "Home", path: routes.home },
+  { name: "The Venue", path: routes.venue },
+]);
 
+export default function TheVenue() {
   return (
     <>
+      <SEO
+        title={pageMeta.venue.title}
+        description={pageMeta.venue.description}
+        path={routes.venue}
+        jsonLd={venueBreadcrumbSchema}
+      />
       <PageHero
         eyebrow="The Venue"
         title={

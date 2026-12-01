@@ -26,6 +26,11 @@ export interface MediaImage {
   /** Lighter version for cards and grids. Falls back to `src` when omitted. */
   thumb?: string;
   alt: string;
+  /** Intrinsic dimensions to prevent layout shift (CLS). */
+  width?: number;
+  height?: number;
+  thumbWidth?: number;
+  thumbHeight?: number;
   /** True for real Kashas Royal photography, false for stock placeholders. */
   authentic: boolean;
   /** CSS object-position used when the image is cropped. */
@@ -50,15 +55,23 @@ const TAGVENUE_BASE = "https://www.tagvenue.com/resize";
 const venuePhoto = (key: string, alt: string, focus?: string): MediaImage => ({
   src: `${TAGVENUE_BASE}/${key}/widen-1680-noupsize;69332-entire-venue-room.jpg`,
   thumb: `${TAGVENUE_BASE}/${key}/fit-900-600;69332-entire-venue-room.jpg`,
+  width: 1680,
+  height: 1120,
+  thumbWidth: 900,
+  thumbHeight: 600,
   alt,
   authentic: true,
   focus,
 });
 
-/** Unsplash stock placeholder. */
+/** Unsplash stock placeholder (auto=format serves WebP/AVIF automatically). */
 const stockPhoto = (id: string, alt: string, focus?: string): MediaImage => ({
   src: `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=1800&q=75`,
   thumb: `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=900&q=70`,
+  width: 1800,
+  height: 1200,
+  thumbWidth: 900,
+  thumbHeight: 600,
   alt,
   authentic: false,
   focus,
@@ -69,17 +82,17 @@ const stockPhoto = (id: string, alt: string, focus?: string): MediaImage => ({
 ------------------------------------------------------------------- */
 const blossomArchHall = venuePhoto(
   "41/3a",
-  "Kashas Royal main hall dressed for a wedding, seen through a blossom-tree arch towards the floral stage",
+  "Kashas Royal Romford banqueting hall with crystal chandeliers, blossom-tree arch and LED mood lighting set for a wedding",
   "50% 35%",
 );
 const floralTopTable = venuePhoto(
   "22/b6",
-  "Floral top table overlooking the Kashas Royal banqueting hall, set with gold chairs beneath crystal chandeliers",
+  "Floral top table overlooking the Kashas Royal Romford banqueting hall, set with gold chairs beneath crystal chandeliers",
   "50% 60%",
 );
 const ledLitReception = venuePhoto(
   "cc/5a",
-  "Kashas Royal hall set for a reception with white chairs, blossom centrepieces and violet LED mood lighting",
+  "Kashas Royal Romford banqueting hall set for a wedding reception with white chairs, blossom centrepieces and violet LED mood lighting",
 );
 const goldTableSetting = venuePhoto(
   "08/4d",

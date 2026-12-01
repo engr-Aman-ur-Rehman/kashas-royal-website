@@ -1,7 +1,8 @@
 import { Link } from "react-router-dom";
 import { Clock, MapPin, Phone } from "lucide-react";
-import { consultationSteps, faqCategories, pageMeta, venue } from "@/data/venueData";
-import { usePageMeta } from "@/hooks/usePageMeta";
+import { consultationSteps, faqCategories, pageMeta, routes, venue } from "@/data/venueData";
+import { buildBreadcrumbJsonLd, buildFaqJsonLd } from "@/config/seo";
+import SEO from "@/components/seo/SEO";
 import Accordion from "@/components/ui/Accordion";
 import Eyebrow from "@/components/ui/Eyebrow";
 import PageHero from "@/components/ui/PageHero";
@@ -9,11 +10,23 @@ import SplitHeading from "@/components/ui/SplitHeading";
 import { Reveal } from "@/components/ui/Reveal";
 import EnquiryForm from "@/components/enquire/EnquiryForm";
 
-export default function Enquire() {
-  usePageMeta(pageMeta.enquire);
+const enquireSchemas = [
+  buildBreadcrumbJsonLd([
+    { name: "Home", path: routes.home },
+    { name: "Enquire & FAQs", path: routes.enquire },
+  ]),
+  buildFaqJsonLd(faqCategories),
+];
 
+export default function Enquire() {
   return (
     <>
+      <SEO
+        title={pageMeta.enquire.title}
+        description={pageMeta.enquire.description}
+        path={routes.enquire}
+        jsonLd={enquireSchemas}
+      />
       <PageHero
         compact
         eyebrow="Enquire & FAQs"

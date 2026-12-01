@@ -8,15 +8,15 @@ interface SmartImageProps {
   /** Tailwind classes for the frame, e.g. an aspect ratio. */
   className?: string;
   imgClassName?: string;
-  /** Set for images visible on first paint (heroes). */
+  /** Set for above-the-fold hero images to optimise LCP (`eager` + `fetchPriority="high"`). */
   priority?: boolean;
   /** Override the alt text, or pass "" for purely decorative use. */
   alt?: string;
 }
 
 /**
- * Framed, cropped image with a soft fade-in and an automatic fallback if the
- * source fails to load, so a broken link never shows a broken-image icon.
+ * Framed, cropped image with explicit dimensions (zero CLS), LCP priority
+ * hints on hero media, lazy decoding below the fold, and automatic fallback.
  */
 export default function SmartImage({
   image,
@@ -26,17 +26,25 @@ export default function SmartImage({
   priority = false,
   alt,
 }: SmartImageProps) {
-  const [loaded, setLoaded] = useState(false);
+  const [loaded, setLoaded] = useState(priority);
   const [failed, setFailed] = useState(false);
-  const source = failed ? FALLBACK_IMAGE : useThumb ? (image.thumb ?? image.src) : image.src;
+  const usingThumb = useThumb && Boolean(image.thumb);
+  const source = failed ? FALLBACK_IMAGE : usingThumb ? image.thumb! : image.src;
+  const imgWidth = usingThumb ? (image.thumbWidth ?? image.width) : image.width;
+  const imgHeight = usingThumb ? (image.thumbHeight ?? image.height) : image.height;
+
+  const priorityAttr = priority ? ({ fetchpriority: "high" } as Record<string, string>) : undefined;
 
   return (
     <div className={`relative overflow-hidden bg-stone ${className}`}>
       <img
         src={source}
         alt={alt ?? image.alt}
+        width={imgWidth}
+        height={imgHeight}
         loading={priority ? "eager" : "lazy"}
-        decoding="async"
+        decoding={priority ? "sync" : "async"}
+        {...priorityAttr}
         onLoad={() => setLoaded(true)}
         onError={() => {
           if (!failed) setFailed(true);
@@ -47,7 +55,7 @@ export default function SmartImage({
         }}
         style={{ objectPosition: failed ? "center" : image.focus }}
         className={`h-full w-full object-cover transition-[opacity,transform] duration-base ease-editorial ${
-          loaded ? "opacity-100" : "opacity-0"
+          priority || loaded ? "opacity-100" : "opacity-0"
         } ${imgClassName}`}
       />
     </div>
